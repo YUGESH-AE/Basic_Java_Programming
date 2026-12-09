@@ -1,10 +1,9 @@
 package Problem_Solving.StreamApi.intStream;
 
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class BasicProblems {
 
@@ -149,7 +148,7 @@ public class BasicProblems {
 
     }
     public static void convertStringToCharacter(String s){
-        List<Character>list=s.chars()
+        List<Character> list=s.chars()
                 .mapToObj(c->(char)c)
                 .toList();
         System.out.println(list);
@@ -161,7 +160,7 @@ public class BasicProblems {
         System.out.println(list);
     }
     public static void reverseTheString(String value){
-        String newValue=IntStream.range(0,value.length())
+        String newValue= IntStream.range(0,value.length())
                 .mapToObj(i->value.charAt(value.length()-1-i))
                 .map(String::valueOf)
                 .collect(Collectors.joining());
@@ -188,7 +187,7 @@ public class BasicProblems {
                 .allMatch(i->value.charAt(i)==value.charAt(value.length()-1-i));
     }
 
-    public static Optional<Character>firstNonRepeatedCharacter(String value){
+    public static Optional<Character> firstNonRepeatedCharacter(String value){
         return value.chars()
                 .mapToObj(c->(char)c)
                 .collect(
