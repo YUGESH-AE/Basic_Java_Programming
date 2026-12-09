@@ -148,4 +148,114 @@ public class BasicProblems {
                 .collect(Collectors.toMap(Map.Entry::getKey,Map.Entry::getValue));
 
     }
+    public static void convertStringToCharacter(String s){
+        List<Character>list=s.chars()
+                .mapToObj(c->(char)c)
+                .toList();
+        System.out.println(list);
+    }
+    public static void convertStringToListOfString(String value){
+        List<String>list=value.chars()
+                .mapToObj(c->String.valueOf((char)c))
+                .toList();
+        System.out.println(list);
+    }
+    public static void reverseTheString(String value){
+        String newValue=IntStream.range(0,value.length())
+                .mapToObj(i->value.charAt(value.length()-1-i))
+                .map(String::valueOf)
+                .collect(Collectors.joining());
+        System.out.println(newValue);
+
+    }
+
+    public static void  isPalindrome(String value){
+        String newValue=IntStream
+                .range(0,value.length())
+                .mapToObj(i->value.charAt(value.length()-1-i))
+                .map(String::valueOf)
+                .collect(Collectors.joining());
+        if(newValue.equals(value)){
+            System.out.println("Palindrome");
+        }else{
+            System.out.println("not a palindrome");
+        }
+    }
+
+    //important
+    public static boolean isPalindrome2(String value){
+        return IntStream.range(0,value.length())
+                .allMatch(i->value.charAt(i)==value.charAt(value.length()-1-i));
+    }
+
+    public static Optional<Character>firstNonRepeatedCharacter(String value){
+        return value.chars()
+                .mapToObj(c->(char)c)
+                .collect(
+                        Collectors.groupingBy(
+                                Function.identity(),
+                                LinkedHashMap::new,
+                                Collectors.counting()
+                        )
+                ).entrySet()
+                .stream()
+                .filter(m->m.getValue()==1)
+                .map(Map.Entry::getKey)
+                .findFirst();
+    }
+    public static Character findSecondNonRepatedCharacter(String value){
+        return value.chars()
+                .mapToObj(c->(char)c)
+                .collect(
+                        Collectors.groupingBy(
+                                Function.identity(),
+                                LinkedHashMap::new,
+                                Collectors.counting()
+                        )
+                ).entrySet()
+                .stream()
+                .filter(m->m.getValue()==1)
+                .skip(1)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse('*');
+    }
+
+    public static Optional<Character> mostFrequentCharacter(String value){
+        return value.chars()
+                .mapToObj(c->(char)c)
+                .collect(
+                        Collectors.groupingBy(
+                                Function.identity(),
+                                Collectors.counting()
+                        )
+                ).entrySet()
+                .stream()
+                .max(Comparator.comparing(Map.Entry::getValue))
+                .map(Map.Entry::getKey);
+    }
+
+    //important
+    public static Map<Character,Long>findAllCharactersWithMaxFrequency(String value){
+     Map<Character,Long>frequencyMap=value
+             .chars()
+             .mapToObj(c->(char)c)
+             .collect(
+                     Collectors.groupingBy(
+                             Function.identity(),
+                             Collectors.counting()
+                     )
+             );
+
+     long max=frequencyMap.values()
+             .stream()
+             .mapToLong(Long::longValue)
+             .max()
+             .orElse(0);
+
+     return frequencyMap.entrySet()
+             .stream()
+             .filter(v->v.getValue()==max)
+             .collect(Collectors.toMap(Map.Entry::getKey,Map.Entry::getValue));
+    }
 }
