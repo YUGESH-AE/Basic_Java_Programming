@@ -1,6 +1,5 @@
 package bnp;
 
-import Linear_Data_structure.Array.ArrayList.Array;
 
 import java.util.*;
 
@@ -73,6 +72,47 @@ public class Part_1 {
         }
         return '*';
 
+    }
+
+     //important
+    public static int[] twoSum(int[] nums, int target) {
+
+       Map<Integer,Integer> map=new HashMap<>();
+       for(int i=0;i<nums.length;i++){
+           int complement=target-nums[i];
+           if(map.containsKey(complement)) {
+               return new int[]{map.get(complement), i};
+           }
+               map.put(nums[i],i);
+       }
+       return new int[]{-1,-1};
+
+    }
+
+    public static Character firstNonRepeating(String str) {
+
+        Map<Character,Integer>map=new LinkedHashMap<>();
+
+        for(int i=0;i<str.length();i++){
+
+            char c=str.charAt(i);
+            map.put(c,map.getOrDefault(c,0)+1);
+        }
+        for(Map.Entry<Character,Integer> m:map.entrySet()){
+            if(m.getValue()==1){
+                return m.getKey();
+            }
+        }
+        return '*';
+
+    }
+
+     public static Map<Integer,Long>frequencyOfElements(List<Integer>list){
+        Map<Integer,Long>map=new HashMap<>();
+        for(Integer i:list){
+            map.put(i,map.getOrDefault(i,0L)+1);
+        }
+        return map;
     }
 
 }
