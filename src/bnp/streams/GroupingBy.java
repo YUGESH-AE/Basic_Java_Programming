@@ -1,4 +1,4 @@
-package bnp;
+package bnp.streams;
 
 import java.util.Arrays;
 import java.util.List;
