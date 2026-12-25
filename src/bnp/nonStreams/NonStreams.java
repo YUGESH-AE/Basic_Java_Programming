@@ -1,6 +1,10 @@
 package bnp.nonStreams;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 
 public class NonStreams {
@@ -25,5 +29,127 @@ public class NonStreams {
             max=Math.max(max,right-left+1);
         }
         return max;
+    }
+     public static String reverseString(String str){
+
+       int left=0,right=str.length()-1;
+
+       char[]chars=str.toCharArray();
+       while (left<right){
+           char temp=chars[right];
+           chars[right]=chars[left];
+           chars[left]=temp;
+           left++;
+           right--;
+       }
+       return new String(chars);
+
+    }
+
+    public static boolean isPalindrome(String str){
+        String reverse=reverseString(str);
+
+        return reverse.equals(str);
+    }
+
+    public static boolean isAnagram(String str1, String str2){
+        Map<Character,Integer>map=new HashMap<>();
+        char[]c1=str1.toCharArray();
+        for(char s:c1){
+            map.put(s,map.getOrDefault(s,0)+1);
+        }
+
+        char[]c2=str2.toCharArray();
+        for(char s:c2){
+            if(!map.containsKey(s)){
+                return false;
+            }
+            int count=map.get(s)-1;
+            if(count==0){
+                map.remove(s);
+            }else{
+                map.put(s,count);
+            }
+        }
+        return map.isEmpty();
+    }
+
+    public static Character firstNonRepeatingCharacter(String str){
+        Map<Character,Integer>map=new LinkedHashMap<>();
+        char[]c=str.toCharArray();
+
+        for(char i:c){
+            map.put(i,map.getOrDefault(i,0)+1);
+        }
+
+        for(Map.Entry<Character,Integer>m:map.entrySet()){
+            if(m.getValue()==1){
+                return m.getKey();
+            }
+        }
+        return '*';
+    }
+
+    public static Character firstRepeatingCharacter(String str){
+        Map<Character,Integer>map=new LinkedHashMap<>();
+        char[]c=str.toCharArray();
+
+        for(char i:c){
+            map.put(i,map.getOrDefault(i,0)+1);
+        }
+
+        for(Map.Entry<Character,Integer>m:map.entrySet()){
+            if(m.getValue()>1){
+                return m.getKey();
+            }
+        }
+        return '*';
+    }
+    public static Map<Character, Integer> countCharacters(String str){
+        Map<Character,Integer>map=new HashMap<>();
+
+        char[]c=str.toCharArray();
+        for(char i:c){
+            map.put(i, map.getOrDefault(i,0)+1);
+        }
+        return map;
+    }
+
+    public static String removeDuplicateCharacters(String str){
+        Set<Character>set=new LinkedHashSet<>();
+        char[]c=str.toCharArray();
+        for(char i:c){
+            set.add(i);
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (Character cc : set) {
+            sb.append(cc);
+        }
+
+        return sb.toString();
+    }
+
+     public static boolean containsOnlyDigits(String str) {
+
+        char[]c=str.toCharArray();
+        for(char i:c){
+            if(!Character.isDigit(i)){
+                return false;
+            }
+        }
+        return true;
+    }
+
+     public static String reverseEachWord(String sentence) {
+
+        String[]word=sentence.split(" ");
+        StringBuilder sb=new StringBuilder();
+        for(String s:word){
+            sb.append(reverseString(s)).append(" ");
+        }
+
+        return sb.toString();
     }
 }
