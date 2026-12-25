@@ -7,10 +7,12 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class NonStreams {
+public class NonStreamsStringBased {
 
     public static void main(String[] args) {
 
+        String[]strings={"flower","flow","flight"};
+        System.out.println(longestCommonPrefix(strings));
     }
 
     public static int longestSubstring(String str){
@@ -151,5 +153,54 @@ public class NonStreams {
         }
 
         return sb.toString();
+    }
+
+    public static String longestWord(String str){
+        String[]strings=str.split(" ");
+        String longest="";
+
+        for(String s:strings){
+            if(s.length()>longest.length()){
+                longest=s;
+            }
+        }
+        return longest;
+    }
+
+    public static boolean isRotation(String s1,String s2){
+
+        if(s1==null||s2==null){
+            return false;
+        }
+        if(s1.length()!=s2.length()){
+            return false;
+        }
+
+        String combined=s1+s1;
+
+        return combined.contains(s2);
+    }
+
+    public static String longestCommonPrefix(String[] arr) {
+
+        StringBuilder prefix = new StringBuilder();
+
+        for (int i = 0; i < arr[0].length(); i++) {
+
+            char current = arr[0].charAt(i);
+
+            for (int j = 1; j < arr.length; j++) {
+
+                if (i >= arr[j].length() ||
+                        arr[j].charAt(i) != current) {
+
+                    return prefix.toString();
+                }
+            }
+
+            prefix.append(current);
+        }
+
+        return prefix.toString();
     }
 }
